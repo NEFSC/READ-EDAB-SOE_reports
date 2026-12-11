@@ -70,57 +70,78 @@ create_plots_both <- function(region = "BothReports") {
     }
   )
 
-  # harbor porpoise
+  # harborporpoise-grayseal
   save_plot(
     plot_expression = {
-      ecodata::plot_harborporpoise()
+      a <- ecodata::plot_harborporpoise() +
+        ggplot2::labs(x = NULL, y = NULL)
+
+      b <- ecodata::plot_grayseal() +
+        ggplot2::labs(y = NULL)
+
+      combined <- ggpubr::ggarrange(
+        a,
+        b,
+        ncol = 1,
+        align = "v",
+        common.legend = TRUE,
+        legend = "bottom"
+      )
+
+      ggpubr::annotate_figure(
+        combined,
+        left = ggpubr::text_grob(
+          "Estimated Bycatch (n)",
+          rot = 90,
+          vjust = 1,
+          size = 12
+        )
+      )
     },
-    indicator = "harborporpoise",
+    indicator = "harborporpoise-grayseal",
     save_dir = out_dir,
     report = region,
     width = 6.5,
     output_summary = FALSE,
-    height = 3.25
+    height = 5.5
   )
 
-  # gray seal
+  # narw abundance & calves
   save_plot(
     plot_expression = {
-      ecodata::plot_grayseal()
-    },
-    indicator = "grayseal",
-    save_dir = out_dir,
-    report = region,
-    width = 6.5,
-    output_summary = FALSE,
-    height = 3.25
-  )
-
-  # narw-abundance
-  save_plot(
-    plot_expression = {
-      ecodata::plot_narw(varName = "adult", n = 10) +
+      a <- ecodata::plot_narw(varName = "adult", n = 10) +
         ggplot2::ggtitle("North Atlantic right whale abundance") +
-        ggplot2::scale_x_continuous(limits = c(1980, 2025))
-    },
-    indicator = "narw-abundance",
-    save_dir = out_dir,
-    report = region,
-    width = 6.5,
-    height = 2.75
-  )
+        ggplot2::scale_x_continuous(limits = c(1980, 2025)) +
+        ggplot2::labs(x = NULL, y = NULL)
 
-  # narw calves
-  save_plot(
-    plot_expression = {
-      ecodata::plot_narw(varName = "calf", n = 10) +
-        ggplot2::ggtitle("North Atlantic right whale calf abundance")
+      b <- ecodata::plot_narw(varName = "calf", n = 10) +
+        ggplot2::ggtitle("North Atlantic right whale calf abundance") +
+        ggplot2::labs(y = NULL)
+
+      combined <- ggpubr::ggarrange(
+        a,
+        b,
+        ncol = 1,
+        align = "v",
+        common.legend = TRUE,
+        legend = "bottom"
+      )
+
+      ggpubr::annotate_figure(
+        combined,
+        left = ggpubr::text_grob(
+          "Abundance (n)",
+          rot = 90,
+          vjust = 1,
+          size = 12
+        )
+      )
     },
-    indicator = "NARW-calf-abundance",
+    indicator = "narw-abundance-calves",
     save_dir = out_dir,
     report = region,
     width = 6.5,
-    height = 2.75
+    height = 5.5
   )
 
   # seals
@@ -204,30 +225,36 @@ create_plots_both <- function(region = "BothReports") {
     height = 2.75
   )
 
-  # cold pool size
+  # cold pool size, extent, and timing
   save_plot(
     plot_expression = {
-      a <- ecodata::plot_cold_pool(varName = "cold_pool", n = 10)
-      b <- ecodata::plot_cold_pool(varName = "extent", n = 10)
-      ggpubr::ggarrange(a, b, nrow = 2)
-    },
-    indicator = "cold-pool-size",
-    save_dir = out_dir,
-    report = region,
-    width = 6.5,
-    height = 4.25
-  )
+      a <- ecodata::plot_cold_pool(varName = "cold_pool", n = 10) +
+        ggplot2::labs(
+          x = NULL
+        )
 
-  # cold pool timing
-  save_plot(
-    plot_expression = {
-      ecodata::plot_cold_pool(varName = "persistence", n = 10)
+      b <- ecodata::plot_cold_pool(varName = "extent", n = 10) +
+        ggplot2::labs(
+          x = NULL
+        )
+
+      c <- ecodata::plot_cold_pool(varName = "persistence", n = 10)
+
+      ggpubr::ggarrange(
+        a,
+        b,
+        c,
+        nrow = 3,
+        align = "v",
+        common.legend = TRUE,
+        legend = "bottom"
+      )
     },
-    indicator = "cold-pool-time",
+    indicator = "cold-pool-all",
     save_dir = out_dir,
     report = region,
     width = 6.5,
-    height = 2.75
+    height = 7.5
   )
 
   # spawn timing
@@ -268,88 +295,112 @@ create_plots_both <- function(region = "BothReports") {
     height = 2.75
   )
 
-  # small cope center of gravity
+  # small & large cope center of gravity
   save_plot(
     plot_expression = {
-      ecodata::plot_zooplankton_index(
-        varName = 'Smallcopeall',
-        plottype = 'cog',
+      a <- ecodata::plot_zooplankton_index(
+        varName = "Smallcopeall",
+        plottype = "cog",
         n = 10
       ) +
         ggplot2::ggtitle("Northeast U.S. Small Copepod Distribution") +
-        ggplot2::ylab("Center of Gravity, km")
-    },
-    indicator = "smallcopeall-cog",
-    save_dir = out_dir,
-    report = region,
-    width = 6.5,
-    height = 3.75
-  )
+        ggplot2::labs(x = NULL, y = NULL)
 
-  # large cope center of gravity
-  save_plot(
-    plot_expression = {
-      ecodata::plot_zooplankton_index(
-        varName = 'Lgcopeall',
-        plottype = 'cog',
+      b <- ecodata::plot_zooplankton_index(
+        varName = "Lgcopeall",
+        plottype = "cog",
         n = 10
       ) +
         ggplot2::ggtitle("Northeast U.S. Large Copepod Distribution") +
-        ggplot2::ylab("Center of Gravity, km")
+        ggplot2::labs(y = NULL) +
+        ggplot2::theme(
+          strip.text.x = ggplot2::element_blank(),
+          strip.background.x = ggplot2::element_blank()
+        )
+
+      combined <- ggpubr::ggarrange(
+        a,
+        b,
+        ncol = 1,
+        align = "v",
+        common.legend = TRUE,
+        legend = "bottom"
+      )
+
+      ggpubr::annotate_figure(
+        combined,
+        left = ggpubr::text_grob(
+          "Center of Gravity, km",
+          rot = 90,
+          vjust = 1,
+          size = 12
+        )
+      )
     },
-    indicator = "lgcopeall-cog",
+    indicator = "sm-lg-cope-cog",
     save_dir = out_dir,
     report = region,
     width = 6.5,
-    height = 3.75
+    height = 7.5
   )
 
-  # macrobenthos shifts
+  # macrobenthos & megabenthos shifts
   save_plot(
     plot_expression = {
-      ecodata::plot_benthos_index(
+      a <- ecodata::plot_benthos_index(
         plottype = "cog",
         varName = "Macrobenthos",
         n = 10
       ) +
         ggplot2::ggtitle("Northeast U.S. Macrobenthos Distribution") +
-        ggplot2::ylab("Center of Gravity, km") +
-        ggplot2::theme(legend.position = 'bottom') +
+        ggplot2::labs(x = NULL, y = NULL) +
         ggplot2::facet_grid(
           cols = ggplot2::vars(Season),
           rows = ggplot2::vars(Direction),
           scales = "free_y"
         )
-    },
-    indicator = "macrobenthosshifts",
-    save_dir = out_dir,
-    report = region,
-    width = 6.5,
-    height = 3.75
-  )
 
-  # megabenthos shifts
-  save_plot(
-    plot_expression = {
-      ecodata::plot_benthos_index(
+      b <- ecodata::plot_benthos_index(
         plottype = "cog",
         varName = "Megabenthos",
         n = 10
       ) +
         ggplot2::ggtitle("Northeast U.S. Megabenthos Distribution") +
-        ggplot2::ylab("Center of Gravity, km") +
+        ggplot2::labs(y = NULL) +
         ggplot2::facet_grid(
           cols = ggplot2::vars(Season),
           rows = ggplot2::vars(Direction),
           scales = "free_y"
         ) +
-        ggplot2::theme(legend.position = 'bottom')
+        ggplot2::theme(
+          strip.text.x = ggplot2::element_blank(),
+          strip.background.x = ggplot2::element_blank()
+        )
+
+      combined <- ggpubr::ggarrange(
+        a,
+        b,
+        ncol = 1,
+        align = "v",
+        common.legend = TRUE,
+        legend = "bottom"
+      )
+
+      ggpubr::annotate_figure(
+        combined,
+        left = ggpubr::text_grob(
+          "Center of Gravity, km",
+          rot = 90,
+          vjust = 1,
+          size = 12
+        )
+      )
     },
-    indicator = "megabenthosshifts",
+    indicator = "benthosshifts",
     save_dir = out_dir,
     report = region,
     width = 6.5,
-    height = 3.75
+    height = 7.5
   )
 
   # euphausiid center of gravity
