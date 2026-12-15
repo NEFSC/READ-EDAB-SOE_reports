@@ -36,8 +36,7 @@ create_plots_mab_and_ne <- function(region) {
         n = 10
       )
       if (region == "MidAtlantic") {
-        plt +
-          ggplot2::theme(strip.text.x = ggplot2::element_blank())
+        plt
       } else {
         plt +
           ggplot2::ylab(expression("Landings (10"^3 * " metric tons)")) +
@@ -77,8 +76,7 @@ create_plots_mab_and_ne <- function(region) {
         plottype = "regionland",
         n = 30
       ) +
-        ggplot2::ylab("Total Vulnerability \n (Regional Landings)") +
-        ggplot2::theme(legend.position = 'bottom')
+        ggplot2::ylab("Total Vulnerability \n (Regional Landings)")
     },
     indicator = "climatevul-land",
     report = region,
@@ -338,11 +336,7 @@ create_plots_mab_and_ne <- function(region) {
         ecodata::plot_bennet(
           report = region,
           varName = "total"
-        ) +
-          ggplot2::theme(text = ggplot2::element_text(size = 14)) +
-          ggplot2::theme(
-            legend.position = "bottom"
-          )
+        )
       } else {
         gb <- ecodata::plot_bennet(
           report = region,
@@ -386,8 +380,7 @@ create_plots_mab_and_ne <- function(region) {
       if (region == "MidAtlantic") {
         ecodata::plot_bennet(report = region) +
           ggplot2::theme(
-            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
-            legend.position = "bottom"
+            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
           ) +
           ggplot2::facet_wrap(~Var, nrow = 2)
       } else {
@@ -435,10 +428,6 @@ create_plots_mab_and_ne <- function(region) {
         plottype = "regionrev",
         n = 30
       ) +
-        ggplot2::theme(
-          legend.position = "bottom",
-          legend.title = ggplot2::element_blank()
-        ) +
         ggplot2::ylab("Total Vulnerability \n (Regional Revenue)")
     },
     indicator = "climatevul-rev",
@@ -567,48 +556,48 @@ create_plots_mab_and_ne <- function(region) {
   )
 
   # total primary production
-  save_plot(
-    plot_expression = {
-      if (region == "MidAtlantic") {
-        ecodata::plot_annual_chl_pp(
-          report = region,
-          varName = "pp",
-          plottype = "total",
-          EPU = "MAB",
-          n = 30
-        ) +
-          # ggplot2::coord_cartesian(ylim = c(2e+07, 4e+07)) +
-          ggplot2::ggtitle("MAB Primary Production") +
-          ggplot2::ylab("Carbon (million mt)")
-      } else {
-        a <- ecodata::plot_annual_chl_pp(
-          report = region,
-          varName = "pp",
-          plottype = "total",
-          EPU = "GB",
-          n = 30
-        ) +
-          ggplot2::ggtitle('Georges Bank total Primary Production') +
-          ggplot2::ylab("Carbon (million mt)")
-        b <- ecodata::plot_annual_chl_pp(
-          report = region,
-          varName = "pp",
-          plottype = "total",
-          EPU = "GOM",
-          n = 30
-        ) +
-          ggplot2::ggtitle('Gulf of Maine total Primary Production') +
-          ggplot2::ylab("Carbon (million mt)")
-
-        ggpubr::ggarrange(a, b, nrow = 2)
-      }
-    },
-    indicator = "totpp",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 5.25, 2.75)
-  )
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_annual_chl_pp(
+  #         report = region,
+  #         varName = "pp",
+  #         plottype = "total",
+  #         EPU = "MAB",
+  #         n = 30
+  #       ) +
+  #         # ggplot2::coord_cartesian(ylim = c(2e+07, 4e+07)) +
+  #         ggplot2::ggtitle("MAB Primary Production") +
+  #         ggplot2::ylab("Carbon (million mt)")
+  #     } else {
+  #       a <- ecodata::plot_annual_chl_pp(
+  #         report = region,
+  #         varName = "pp",
+  #         plottype = "total",
+  #         EPU = "GB",
+  #         n = 30
+  #       ) +
+  #         ggplot2::ggtitle('Georges Bank total Primary Production') +
+  #         ggplot2::ylab("Carbon (million mt)")
+  #       b <- ecodata::plot_annual_chl_pp(
+  #         report = region,
+  #         varName = "pp",
+  #         plottype = "total",
+  #         EPU = "GOM",
+  #         n = 30
+  #       ) +
+  #         ggplot2::ggtitle('Gulf of Maine total Primary Production') +
+  #         ggplot2::ylab("Carbon (million mt)")
+  #
+  #       ggpubr::ggarrange(a, b, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "totpp",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 5.25, 2.75)
+  # )
 
   # total primary production and monthly chlorophyll
   save_plot(
@@ -712,8 +701,6 @@ create_plots_mab_and_ne <- function(region) {
       zoo_diversity_plot <- ecodata::plot_zoo_diversity(report = region, n = 10)
       if (region == "MidAtlantic") {
         zoo_diversity_plot +
-          ggplot2::ggtitle("Zooplankton Diversity") +
-          ggplot2::theme(plot.title = ggplot2::element_text(vjust = -5)) +
           ggplot2::ylab("Shannon Index")
       } else {
         zoo_diversity_plot +
@@ -776,8 +763,7 @@ create_plots_mab_and_ne <- function(region) {
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_zoo_community(report = region, n = 10) +
-          ggplot2::theme(legend.position = 'bottom')
+        ecodata::plot_zoo_community(report = region, n = 10)
       } else {
         ecodata::plot_zoo_community(
           report = region,
@@ -888,8 +874,7 @@ create_plots_mab_and_ne <- function(region) {
       ecodata::plot_community_risks(
         report = region,
         n = 30
-      ) +
-        ggplot2::theme(legend.position = 'bottom')
+      )
     },
     indicator = "commvulex",
     report = region,

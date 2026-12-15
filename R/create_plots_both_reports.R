@@ -352,7 +352,7 @@ create_plots_both <- function(region = "BothReports") {
         varName = "Macrobenthos",
         n = 10
       ) +
-        ggplot2::ggtitle("Northeast U.S. Macrobenthos Distribution") +
+        #   ggplot2::ggtitle("Northeast U.S. Macrobenthos Distribution") +
         ggplot2::labs(x = NULL, y = NULL) +
         ggplot2::facet_grid(
           cols = ggplot2::vars(Season),
@@ -365,7 +365,7 @@ create_plots_both <- function(region = "BothReports") {
         varName = "Megabenthos",
         n = 10
       ) +
-        ggplot2::ggtitle("Northeast U.S. Megabenthos Distribution") +
+        #   ggplot2::ggtitle("Northeast U.S. Megabenthos Distribution") +
         ggplot2::labs(y = NULL) +
         ggplot2::facet_grid(
           cols = ggplot2::vars(Season),
@@ -414,7 +414,7 @@ create_plots_both <- function(region = "BothReports") {
       ) +
         ggplot2::ggtitle("Northeast U.S. Euphausiid Distribution") +
         ggplot2::ylab("Center of Gravity, km") +
-        ggplot2::theme(legend.position = 'bottom') +
+        #  ggplot2::theme(legend.position = 'bottom') +
         ggplot2::facet_grid(
           cols = ggplot2::vars(Season),
           rows = ggplot2::vars(Direction),
