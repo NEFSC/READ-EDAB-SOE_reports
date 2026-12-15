@@ -897,45 +897,45 @@ create_plots_mab_and_ne <- function(region) {
     height = ifelse(region == "NewEngland", 4.25, 2.75)
   )
 
-  # Monthly Chlorophyll Plot
-  save_plot(
-    plot_expression = {
-      if (region == "MidAtlantic") {
-        ecodata::plot_chl_pp(
-          report = region,
-          plottype = "monthly",
-          EPU = "MAB",
-          n = 30
-        )
-      } else {
-        gb <- ecodata::plot_chl_pp(
-          report = region,
-          plottype = "monthly",
-          EPU = "GB",
-          n = 30
-        )
-        gom <- ecodata::plot_chl_pp(
-          report = region,
-          plottype = "monthly",
-          EPU = "GOM",
-          n = 30
-        )
-        ggpubr::ggarrange(
-          gb,
-          gom,
-          ncol = 1,
-          common.legend = TRUE,
-          legend = "bottom"
-        )
-      }
-    },
-    indicator = "chl-month",
-    report = region,
-    save_dir = out_dir,
-    output_summary = "line",
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 7.25, 3.75)
-  )
+  # # Monthly Chlorophyll Plot
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_chl_pp(
+  #         report = region,
+  #         plottype = "monthly",
+  #         EPU = "MAB",
+  #         n = 30
+  #       )
+  #     } else {
+  #       gb <- ecodata::plot_chl_pp(
+  #         report = region,
+  #         plottype = "monthly",
+  #         EPU = "GB",
+  #         n = 30
+  #       )
+  #       gom <- ecodata::plot_chl_pp(
+  #         report = region,
+  #         plottype = "monthly",
+  #         EPU = "GOM",
+  #         n = 30
+  #       )
+  #       ggpubr::ggarrange(
+  #         gb,
+  #         gom,
+  #         ncol = 1,
+  #         common.legend = TRUE,
+  #         legend = "bottom"
+  #       )
+  #     }
+  #   },
+  #   indicator = "chl-month",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   output_summary = "line",
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 7.25, 3.75)
+  #)
 
   ### Risks to setting catch limits ----
   # productivity anomaly
@@ -1035,7 +1035,7 @@ create_plots_mab_and_ne <- function(region) {
         ecodata::plot_energy_density(report = region) +
           ggplot2::theme(legend.position = 'bottom')
       },
-      indicator = "energy_density",
+      indicator = "energy-density",
       report = region,
       save_dir = out_dir,
       width = 6.5,
@@ -1162,8 +1162,7 @@ create_plots_mab_and_ne <- function(region) {
   # Advection Index
   save_plot(
     plot_expression = {
-      ecodata::plot_advection(report = region, n = 10, varName = 6) +
-        ggplot2::theme(legend.position = 'bottom')
+      ecodata::plot_advection(report = region, n = 10, varName = 6)
     },
     indicator = "advection-index",
     report = region,
@@ -1211,8 +1210,7 @@ create_plots_mab_and_ne <- function(region) {
           varName = "seasonal",
           EPU = "MAB",
           plottype = "GLORYS"
-        ) +
-          ggplot2::theme(legend.position = "bottom")
+        )
 
         bottom_temp_insitu_plot <- ecodata::plot_bottom_temp_insitu(
           report = region,
@@ -1260,7 +1258,6 @@ create_plots_mab_and_ne <- function(region) {
         n = 30
       ) +
         # ecodata::geom_gls() +
-        ggplot2::theme(legend.position = "bottom") +
         if (region == "MidAtlantic") {
           ggplot2::ggtitle("Mid Atlantic: Fishery Revenue in Active Projects")
         } else {
