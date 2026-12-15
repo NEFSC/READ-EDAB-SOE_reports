@@ -39,7 +39,6 @@ create_plots_mab_and_ne <- function(region) {
         plt
       } else {
         plt +
-          ggplot2::ylab(expression("Landings (10"^3 * " metric tons)")) +
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
     },
@@ -47,7 +46,7 @@ create_plots_mab_and_ne <- function(region) {
     report = region,
     save_dir = out_dir,
     width = 6.5,
-    height = ifelse(region == "NewEngland", 5 / 25, 2.75),
+    height = ifelse(region == "NewEngland", 5.25, 2.75),
   )
 
   # commercial landings
@@ -259,8 +258,7 @@ create_plots_mab_and_ne <- function(region) {
           ggplot2::scale_color_discrete(
             limits = c("cost_index", "profit_index", "revenue_index"),
             labels = c("Cost Index", "Profit Index", "Revenue Index")
-          ) +
-          ggplot2::theme(legend.position = "bottom")
+          )
       } else {
         gb <- ecodata::plot_comdat_profit(
           report = region,
@@ -271,8 +269,7 @@ create_plots_mab_and_ne <- function(region) {
             limits = c("cost_index", "profit_index", "revenue_index"),
             labels = c("Cost Index", "Profit Index", "Revenue Index")
           ) +
-          ggplot2::ylab(NULL) +
-          ggplot2::theme(legend.position = "none")
+          ggplot2::ylab(NULL)
 
         gom <- ecodata::plot_comdat_profit(
           report = region,
@@ -283,8 +280,7 @@ create_plots_mab_and_ne <- function(region) {
             limits = c("cost_index", "profit_index", "revenue_index"),
             labels = c("Cost Index", "Profit Index", "Revenue Index")
           ) +
-          ggplot2::ylab(NULL) +
-          ggplot2::theme(legend.position = "bottom")
+          ggplot2::ylab(NULL)
 
         profit_plot <- ggpubr::ggarrange(gb, gom, nrow = 2) |>
           ggpubr::annotate_figure(
@@ -302,16 +298,10 @@ create_plots_mab_and_ne <- function(region) {
           ggplot2::scale_x_continuous(
             breaks = seq(1980, 2020, by = 5),
             expand = c(0.01, 0.01)
-          ) +
-          ggplot2::theme(
-            legend.position = "none"
           )
       } else {
         revenue_plot <- comm_revenue_base +
-          ggplot2::facet_wrap(~EPU, nrow = 2) +
-          ggplot2::theme(
-            legend.position = "none"
-          )
+          ggplot2::facet_wrap(~EPU, nrow = 2)
       }
 
       ggpubr::ggarrange(
@@ -347,21 +337,13 @@ create_plots_mab_and_ne <- function(region) {
           ggplot2::theme(
             legend.position = "none",
             legend.title = ggplot2::element_blank()
-          ) +
-          ggplot2::ylab("Million USD (2023)") +
-          ggplot2::theme(text = ggplot2::element_text(size = 12))
+          )
         gom <- ecodata::plot_bennet(
           report = region,
           varName = "total",
           EPU = "GOM"
         ) +
-          ggplot2::ggtitle("GOM revenue components") +
-          ggplot2::theme(
-            legend.position = "bottom",
-            legend.title = ggplot2::element_blank()
-          ) +
-          ggplot2::ylab("Million USD (2023)") +
-          ggplot2::theme(text = ggplot2::element_text(size = 12))
+          ggplot2::ggtitle("GOM revenue components")
 
         ggpubr::ggarrange(gb, gom, nrow = 2)
       }
@@ -389,7 +371,6 @@ create_plots_mab_and_ne <- function(region) {
           varName = "guild",
           EPU = "GB"
         ) +
-          ggplot2::ylab("Million USD (2023)") +
           ggplot2::theme(
             axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
           )
@@ -398,10 +379,8 @@ create_plots_mab_and_ne <- function(region) {
           varName = "guild",
           EPU = "GOM"
         ) +
-          ggplot2::ylab("Million USD (2023)") +
           ggplot2::theme(
-            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
-            legend.position = "bottom"
+            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
           )
         ggpubr::ggarrange(
           gb,
@@ -614,8 +593,7 @@ create_plots_mab_and_ne <- function(region) {
             ylim = c(2e+07, 4e+07),
             xlim = c(1998, 2025)
           ) +
-          ggplot2::ggtitle("MAB Primary Production") +
-          ggplot2::ylab("Carbon (mt)")
+          ggplot2::ggtitle("MAB Primary Production")
 
         chl_month_plot <- ecodata::plot_chl_pp(
           report = region,
@@ -745,10 +723,6 @@ create_plots_mab_and_ne <- function(region) {
             expand = c(0.01, 0.01)
           ) +
           ggplot2::ylab("Number of species / 1000 Individuals") +
-          ggplot2::theme(
-            axis.title.y = ggplot2::element_text(size = 8),
-            legend.position = 'bottom'
-          ) +
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
     },
