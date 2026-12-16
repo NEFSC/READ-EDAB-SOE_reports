@@ -246,6 +246,87 @@ create_plots_mab_and_ne <- function(region) {
 
   ### Indicators ----
 
+  # # Geret's profitability indices (comdat profit) (EPU = MAB)
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_comdat_profit(
+  #         report = region,
+  #         n = 30
+  #       ) +
+  #         ggplot2::scale_color_discrete(
+  #           limits = c("cost_index", "profit_index", "revenue_index"),
+  #           labels = c("Cost Index", "Profit Index", "Revenue Index")
+  #         ) +
+  #         ggplot2::theme(
+  #           legend.position = "bottom",
+  #           legend.title = ggplot2::element_blank()
+  #         )
+  #     } else {
+  #       gb <- ecodata::plot_comdat_profit(
+  #         report = region,
+  #         EPU = "GB",
+  #         n = 30
+  #       ) +
+  #         ggplot2::scale_color_discrete(
+  #           limits = c("cost_index", "profit_index", "revenue_index"),
+  #           labels = c("Cost Index", "Profit Index", "Revenue Index")
+  #         ) +
+  #         ggplot2::theme(legend.position = "none")
+  #
+  #       gom <- ecodata::plot_comdat_profit(
+  #         report = region,
+  #         EPU = "GOM",
+  #         n = 30
+  #       ) +
+  #         ggplot2::scale_color_discrete(
+  #           limits = c("cost_index", "profit_index", "revenue_index"),
+  #           labels = c("Cost Index", "Profit Index", "Revenue Index")
+  #         ) +
+  #         ggplot2::theme(
+  #           legend.position = "bottom",
+  #           legend.title = ggplot2::element_blank()
+  #         )
+  #       ggpubr::ggarrange(gb, gom, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "comdat-profit",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 8.25, 2.75)
+  # )
+
+  # # 1. Commercial Revenue Plot
+  # save_plot(
+  #   plot_expression = {
+  #     comm_revenue_plot <- ecodata::plot_comdat(
+  #       report = region,
+  #       varName = "revenue",
+  #       n = 10
+  #     )
+  #     if (region == "MidAtlantic") {
+  #       comm_revenue_plot +
+  #         ggplot2::scale_x_continuous(
+  #           breaks = seq(1980, 2020, by = 5),
+  #           expand = c(0.01, 0.01)
+  #         ) +
+  #         ggplot2::theme(
+  #           legend.position = "bottom",
+  #           legend.title = ggplot2::element_blank()
+  #         )
+  #     } else {
+  #       comm_revenue_plot +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "comm-revenue",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 5.25, 2.75)
+  # )
+
   ## Commercial profits and revenue ----
   save_plot(
     plot_expression = {
@@ -752,6 +833,57 @@ create_plots_mab_and_ne <- function(region) {
     width = 6.5,
     height = ifelse(region == "NewEngland", 5.25, 2.75)
   )
+  # #finfish traits - trophic level
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_finfish_traits(
+  #         report = region,
+  #         varName = "trophic_level",
+  #         n = 10
+  #       ) +
+  #         ggplot2::facet_grid() +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Trophic Level')
+  #     } else {
+  #       ecodata::plot_finfish_traits(
+  #         report = region,
+  #         varName = "trophic_level",
+  #         n = 10
+  #       ) +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Trophic Level') +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "traits-tl",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 4.75, 2.75)
+  # )
+  #
+  # #finfish traits - growth rate
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_finfish_traits(report = region, varName = "k", n = 10) +
+  #         ggplot2::facet_grid() +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Growth coefficient (k)')
+  #     } else {
+  #       ecodata::plot_finfish_traits(report = region, varName = "k", n = 10) +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Growth coefficient (k)') +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "traits-k",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 4.75, 2.75)
+  # )
 
   # finfish traits (growth coefficient and trophic level)
   save_plot(
@@ -859,17 +991,17 @@ create_plots_mab_and_ne <- function(region) {
 
   ### Risks to managing seasonally ----
 
-  # transition dates
-  save_plot(
-    plot_expression = {
-      ecodata::plot_trans_dates(report = region, varName = "length", n = 10)
-    },
-    indicator = "transition",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 4.25, 2.75)
-  )
+  # # transition dates
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_trans_dates(report = region, varName = "length", n = 10)
+  #   },
+  #   indicator = "transition",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 4.25, 2.75)
+  # )
 
   # # Monthly Chlorophyll Plot
   # save_plot(
@@ -1145,11 +1277,11 @@ create_plots_mab_and_ne <- function(region) {
     height = 3.25
   )
 
-  # Seasonal OISST Anomaly -
+  # Combined SST and Transition Dates (seasonal OISST anomaly, long-term SST, transition dates)
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_seasonal_oisst_anom(
+        oisst_plot <- ecodata::plot_seasonal_oisst_anom(
           report = region,
           n = 10
         )
@@ -1164,15 +1296,141 @@ create_plots_mab_and_ne <- function(region) {
           EPU = "GOM",
           n = 10
         )
-        ggpubr::ggarrange(gb, gom, nrow = 2)
+        oisst_plot <- ggpubr::ggarrange(gb, gom, nrow = 2)
       }
+
+      long_term_sst_plot <- ecodata::plot_long_term_sst(n = 10)
+
+      transition_plot <- ecodata::plot_trans_dates(
+        report = region,
+        varName = "length",
+        n = 10
+      )
+
+      ggpubr::ggarrange(
+        oisst_plot,
+        long_term_sst_plot,
+        transition_plot,
+        ncol = 1,
+        heights = if (region == "NewEngland") {
+          c(1.75, 1, 1.50)
+        } else {
+          c(1.75, 1, 1)
+        }
+      )
     },
-    indicator = "seasonal-oisst-anom",
+    indicator = "sst-transition",
     report = region,
     save_dir = out_dir,
+    output_summary = FALSE,
     width = 6.5,
-    height = 4.75
+    height = ifelse(region == "NewEngland", 11.75, 10.25)
   )
+
+  #
+  # # Seasonal OISST Anomaly -
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_seasonal_oisst_anom(
+  #         report = region,
+  #         n = 10
+  #       )
+  #     } else {
+  #       gb <- ecodata::plot_seasonal_oisst_anom(
+  #         report = region,
+  #         EPU = "GB",
+  #         n = 10
+  #       )
+  #       gom <- ecodata::plot_seasonal_oisst_anom(
+  #         report = region,
+  #         EPU = "GOM",
+  #         n = 10
+  #       )
+  #       ggpubr::ggarrange(gb, gom, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "seasonal-oisst-anom",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = 4.75
+  # )
+  #
+  # # longterm sst
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_long_term_sst(n = 10)
+  #   },
+  #   indicator = "long-term-sst",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
+
+  # # Seasonal Bottom Temp Anomaly
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_bottom_temp_model_anom(
+  #         report = region,
+  #         n = 10,
+  #         varName = "seasonal",
+  #         EPU = "MAB",
+  #         plottype = "GLORYS"
+  #       ) +
+  #         ggplot2::theme(legend.position = 'bottom')
+  #     } else {
+  #       gb <- ecodata::plot_bottom_temp_model_anom(
+  #         report = region,
+  #         n = 10,
+  #         varName = "seasonal",
+  #         EPU = "GB",
+  #         plottype = "GLORYS"
+  #       )
+  #       gom <- ecodata::plot_bottom_temp_model_anom(
+  #         report = region,
+  #         n = 10,
+  #         varName = "seasonal",
+  #         EPU = "GOM",
+  #         plottype = "GLORYS"
+  #       )
+  #       ggpubr::ggarrange(
+  #         gb,
+  #         gom,
+  #         nrow = 2,
+  #         common.legend = TRUE,
+  #         legend = "bottom"
+  #       )
+  #     }
+  #   },
+  #   indicator = "bottom-temp-anom",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = 4.75
+  # )
+  #
+  # # In situ bottom temperature
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_bottom_temp_insitu(report = region, n = 10)
+  #     } else {
+  #       ecodata::plot_bottom_temp_insitu(
+  #         report = region,
+  #         n = 10
+  #       ) +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "bottom-temp-insitu",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 5.25, 2.75)
+  # )
 
   # Seasonal Bottom Temp Anomaly & In situ bottom temperature
   save_plot(

@@ -70,6 +70,32 @@ create_plots_both <- function(region = "BothReports") {
     }
   )
 
+  # # harbor porpoise
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_harborporpoise()
+  #   },
+  #   indicator = "harborporpoise",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   output_summary = FALSE,
+  #   height = 3.25
+  # )
+  #
+  # # gray seal
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_grayseal()
+  #   },
+  #   indicator = "grayseal",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   output_summary = FALSE,
+  #   height = 3.25
+  # )
+
   # harborporpoise-grayseal
   save_plot(
     plot_expression = {
@@ -105,6 +131,33 @@ create_plots_both <- function(region = "BothReports") {
     output_summary = FALSE,
     height = 5.5
   )
+
+  # # narw-abundance
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_narw(varName = "adult", n = 10) +
+  #       ggplot2::ggtitle("North Atlantic right whale abundance") +
+  #       ggplot2::scale_x_continuous(limits = c(1980, 2025))
+  #   },
+  #   indicator = "narw-abundance",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
+  #
+  # # narw calves
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_narw(varName = "calf", n = 10) +
+  #       ggplot2::ggtitle("North Atlantic right whale calf abundance")
+  #   },
+  #   indicator = "NARW-calf-abundance",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
 
   # narw abundance & calves
   save_plot(
@@ -201,17 +254,17 @@ create_plots_both <- function(region = "BothReports") {
     height = 3.75
   )
 
-  # longterm sst
-  save_plot(
-    plot_expression = {
-      ecodata::plot_long_term_sst(n = 10)
-    },
-    indicator = "long-term-sst",
-    save_dir = out_dir,
-    report = region,
-    width = 6.5,
-    height = 2.75
-  )
+  # # longterm sst
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_long_term_sst(n = 10)
+  #   },
+  #   indicator = "long-term-sst",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
 
   # gsi
   save_plot(
@@ -224,6 +277,32 @@ create_plots_both <- function(region = "BothReports") {
     width = 6.5,
     height = 2.75
   )
+
+  # # cold pool size
+  # save_plot(
+  #   plot_expression = {
+  #     a <- ecodata::plot_cold_pool(varName = "cold_pool", n = 10)
+  #     b <- ecodata::plot_cold_pool(varName = "extent", n = 10)
+  #     ggpubr::ggarrange(a, b, nrow = 2)
+  #   },
+  #   indicator = "cold-pool-size",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 4.25
+  # )
+  #
+  # # cold pool timing
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_cold_pool(varName = "persistence", n = 10)
+  #   },
+  #   indicator = "cold-pool-time",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
 
   # cold pool size, extent, and timing
   save_plot(
@@ -295,6 +374,42 @@ create_plots_both <- function(region = "BothReports") {
     height = 2.75
   )
 
+  # # small cope center of gravity
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_zooplankton_index(
+  #       varName = 'Smallcopeall',
+  #       plottype = 'cog',
+  #       n = 10
+  #     ) +
+  #       ggplot2::ggtitle("Northeast U.S. Small Copepod Distribution") +
+  #       ggplot2::ylab("Center of Gravity, km")
+  #   },
+  #   indicator = "smallcopeall-cog",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 3.75
+  # )
+  #
+  # # large cope center of gravity
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_zooplankton_index(
+  #       varName = 'Lgcopeall',
+  #       plottype = 'cog',
+  #       n = 10
+  #     ) +
+  #       ggplot2::ggtitle("Northeast U.S. Large Copepod Distribution") +
+  #       ggplot2::ylab("Center of Gravity, km")
+  #   },
+  #   indicator = "lgcopeall-cog",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 3.75
+  # )
+
   # small & large cope center of gravity
   save_plot(
     plot_expression = {
@@ -343,6 +458,54 @@ create_plots_both <- function(region = "BothReports") {
     width = 6.5,
     height = 7.5
   )
+
+  # # macrobenthos shifts
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_benthos_index(
+  #       plottype = "cog",
+  #       varName = "Macrobenthos",
+  #       n = 10
+  #     ) +
+  #       ggplot2::ggtitle("Northeast U.S. Macrobenthos Distribution") +
+  #       ggplot2::ylab("Center of Gravity, km") +
+  #       ggplot2::theme(legend.position = 'bottom') +
+  #       ggplot2::facet_grid(
+  #         cols = ggplot2::vars(Season),
+  #         rows = ggplot2::vars(Direction),
+  #         scales = "free_y"
+  #       )
+  #   },
+  #   indicator = "macrobenthosshifts",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 3.75
+  # )
+  #
+  # # megabenthos shifts
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_benthos_index(
+  #       plottype = "cog",
+  #       varName = "Megabenthos",
+  #       n = 10
+  #     ) +
+  #       ggplot2::ggtitle("Northeast U.S. Megabenthos Distribution") +
+  #       ggplot2::ylab("Center of Gravity, km") +
+  #       ggplot2::facet_grid(
+  #         cols = ggplot2::vars(Season),
+  #         rows = ggplot2::vars(Direction),
+  #         scales = "free_y"
+  #       ) +
+  #       ggplot2::theme(legend.position = 'bottom')
+  #   },
+  #   indicator = "megabenthosshifts",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 3.75
+  # )
 
   # macrobenthos & megabenthos shifts
   save_plot(
