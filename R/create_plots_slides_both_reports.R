@@ -379,4 +379,16 @@ create_plots_slides_both <- function(region = "BothReports") {
     width = 6.5,
     height = 3.75
   )
+
+  # Fuel price
+  save_plot(
+    plot_expression = {
+      ecodata::plot_fuel_price()
+    },
+    indicator = "fuel-price",
+    save_dir = out_dir,
+    report = region,
+    width = 6.5,
+    height = 2.75
+  )
 }

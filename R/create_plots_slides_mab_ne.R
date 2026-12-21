@@ -1241,4 +1241,21 @@ create_plots_slides_mab_and_ne <- function(region) {
     width = 6.5,
     height = 7.25
   )
+
+  ### New for 2027 indicators
+
+  # Menhaden Biomass
+  ## mid only
+  if (region == "MidAtlantic") {
+    save_plot(
+      plot_expression = {
+        ecodata::plot_menhaden_biomass(report = region, n = 10)
+      },
+      indicator = "menhaden-biomass",
+      report = region,
+      save_dir = out_dir,
+      width = 6.5,
+      height = 2.75
+    )
+  }
 }
