@@ -7,7 +7,7 @@
 #'
 #'
 
-# region <- "BothReports"
+#region <- "BothReports"
 
 create_plots_slides_both <- function(region = "BothReports") {
   out_dir <- here::here("images", region, "slides")

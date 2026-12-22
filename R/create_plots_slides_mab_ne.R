@@ -1258,4 +1258,36 @@ create_plots_slides_mab_and_ne <- function(region) {
       height = 2.75
     )
   }
+
+  #Thermal habitat suitability - raw
+  save_plot(
+    plot_expression = {
+      ecodata::plot_thermal_suitability(
+        report = region,
+        plottype = "raw",
+        n = 10
+      )
+    },
+    indicator = "thermal-suitability-raw",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = ifelse(region == "NewEngland", 4.25, 2.75)
+  )
+
+  #Thermal habitat suitability - anomaly
+  save_plot(
+    plot_expression = {
+      ecodata::plot_thermal_suitability(
+        report = region,
+        plottype = "spaghetti",
+        n = 10
+      )
+    },
+    indicator = "thermal-suitability-anomaly",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = 4.75
+  )
 }
