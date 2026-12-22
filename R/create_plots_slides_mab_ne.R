@@ -9,7 +9,7 @@
 #'
 #' @param region Region for which to create slide plots ("MidAtlantic" or "NewEngland")
 create_plots_slides_mab_and_ne <- function(region) {
-  out_dir <- here::here("images", region)
+  out_dir <- here::here("images", region, 'slides')
   if (!dir.exists(out_dir)) {
     dir.create(out_dir)
   }
@@ -1241,4 +1241,99 @@ create_plots_slides_mab_and_ne <- function(region) {
     width = 6.5,
     height = 7.25
   )
+
+  ### New for 2027 indicators
+
+  # Menhaden Biomass
+  ## mid only
+  if (region == "MidAtlantic") {
+    save_plot(
+      plot_expression = {
+        ecodata::plot_menhaden_biomass(report = region, n = 10)
+      },
+      indicator = "menhaden-biomass",
+      report = region,
+      save_dir = out_dir,
+      width = 6.5,
+      height = 2.75
+    )
+  }
+
+  #Thermal habitat suitability - raw
+  save_plot(
+    plot_expression = {
+      ecodata::plot_thermal_suitability(
+        report = region,
+        plottype = "raw",
+        n = 10
+      )
+    },
+    indicator = "thermal-suitability-raw",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = ifelse(region == "NewEngland", 4.25, 2.75)
+  )
+
+  #Thermal habitat suitability - anomaly
+  save_plot(
+    plot_expression = {
+      ecodata::plot_thermal_suitability(
+        report = region,
+        plottype = "spaghetti",
+        n = 10
+      )
+    },
+    indicator = "thermal-suitability-anomaly",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = 4.75
+  )
+
+  # Water mass - coverage
+  save_plot(
+    plot_expression = {
+      ecodata::plot_water_mass(
+        report = region,
+        n = 10,
+        varName = "coverage"
+      )
+    },
+    indicator = "water-mass",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = 4.75
+  )
+
+  # Water mass - anomaly
+  save_plot(
+    plot_expression = {
+      ecodata::plot_water_mass(
+        report = region,
+        n = 10,
+        varName = "coverage_anomaly"
+      )
+    },
+    indicator = "water-mass-anomaly",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = 4.75
+  )
+
+  # Cetacean Acoustic (mid only)
+  if (region == "MidAtlantic") {
+    save_plot(
+      plot_expression = {
+        ecodata::plot_cetacean_acoustic(report = region)
+      },
+      indicator = "cetacean-acoustic",
+      report = region,
+      save_dir = out_dir,
+      width = 6.5,
+      height = 8.25
+    )
+  }
 }

@@ -36,11 +36,9 @@ create_plots_mab_and_ne <- function(region) {
         n = 10
       )
       if (region == "MidAtlantic") {
-        plt +
-          ggplot2::theme(strip.text.x = ggplot2::element_blank())
+        plt
       } else {
         plt +
-          ggplot2::ylab(expression("Landings (10"^3 * " metric tons)")) +
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
     },
@@ -48,7 +46,7 @@ create_plots_mab_and_ne <- function(region) {
     report = region,
     save_dir = out_dir,
     width = 6.5,
-    height = ifelse(region == "NewEngland", 5 / 25, 2.75),
+    height = ifelse(region == "NewEngland", 5.25, 2.75),
   )
 
   # commercial landings
@@ -77,8 +75,7 @@ create_plots_mab_and_ne <- function(region) {
         plottype = "regionland",
         n = 30
       ) +
-        ggplot2::ylab("Total Vulnerability \n (Regional Landings)") +
-        ggplot2::theme(legend.position = 'bottom')
+        ggplot2::ylab("Total Vulnerability \n (Regional Landings)")
     },
     indicator = "climatevul-land",
     report = region,
@@ -249,85 +246,158 @@ create_plots_mab_and_ne <- function(region) {
 
   ### Indicators ----
 
-  # Geret's profitability indices (comdat profit) (EPU = MAB)
+  # # Geret's profitability indices (comdat profit) (EPU = MAB)
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_comdat_profit(
+  #         report = region,
+  #         n = 30
+  #       ) +
+  #         ggplot2::scale_color_discrete(
+  #           limits = c("cost_index", "profit_index", "revenue_index"),
+  #           labels = c("Cost Index", "Profit Index", "Revenue Index")
+  #         ) +
+  #         ggplot2::theme(
+  #           legend.position = "bottom",
+  #           legend.title = ggplot2::element_blank()
+  #         )
+  #     } else {
+  #       gb <- ecodata::plot_comdat_profit(
+  #         report = region,
+  #         EPU = "GB",
+  #         n = 30
+  #       ) +
+  #         ggplot2::scale_color_discrete(
+  #           limits = c("cost_index", "profit_index", "revenue_index"),
+  #           labels = c("Cost Index", "Profit Index", "Revenue Index")
+  #         ) +
+  #         ggplot2::theme(legend.position = "none")
+  #
+  #       gom <- ecodata::plot_comdat_profit(
+  #         report = region,
+  #         EPU = "GOM",
+  #         n = 30
+  #       ) +
+  #         ggplot2::scale_color_discrete(
+  #           limits = c("cost_index", "profit_index", "revenue_index"),
+  #           labels = c("Cost Index", "Profit Index", "Revenue Index")
+  #         ) +
+  #         ggplot2::theme(
+  #           legend.position = "bottom",
+  #           legend.title = ggplot2::element_blank()
+  #         )
+  #       ggpubr::ggarrange(gb, gom, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "comdat-profit",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 8.25, 2.75)
+  # )
+
+  # # 1. Commercial Revenue Plot
+  # save_plot(
+  #   plot_expression = {
+  #     comm_revenue_plot <- ecodata::plot_comdat(
+  #       report = region,
+  #       varName = "revenue",
+  #       n = 10
+  #     )
+  #     if (region == "MidAtlantic") {
+  #       comm_revenue_plot +
+  #         ggplot2::scale_x_continuous(
+  #           breaks = seq(1980, 2020, by = 5),
+  #           expand = c(0.01, 0.01)
+  #         ) +
+  #         ggplot2::theme(
+  #           legend.position = "bottom",
+  #           legend.title = ggplot2::element_blank()
+  #         )
+  #     } else {
+  #       comm_revenue_plot +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "comm-revenue",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 5.25, 2.75)
+  # )
+
+  ## Commercial profits and revenue ----
   save_plot(
     plot_expression = {
+      # Comdat profit
       if (region == "MidAtlantic") {
-        ecodata::plot_comdat_profit(
+        profit_plot <- ecodata::plot_comdat_profit(
           report = region,
-          n = 30
+          n = 23
         ) +
           ggplot2::scale_color_discrete(
             limits = c("cost_index", "profit_index", "revenue_index"),
             labels = c("Cost Index", "Profit Index", "Revenue Index")
-          ) +
-          ggplot2::theme(
-            legend.position = "bottom",
-            legend.title = ggplot2::element_blank()
           )
       } else {
         gb <- ecodata::plot_comdat_profit(
           report = region,
           EPU = "GB",
-          n = 30
+          n = 23
         ) +
           ggplot2::scale_color_discrete(
             limits = c("cost_index", "profit_index", "revenue_index"),
             labels = c("Cost Index", "Profit Index", "Revenue Index")
           ) +
-          ggplot2::theme(legend.position = "none")
+          ggplot2::ylab(NULL)
 
         gom <- ecodata::plot_comdat_profit(
           report = region,
           EPU = "GOM",
-          n = 30
+          n = 23
         ) +
           ggplot2::scale_color_discrete(
             limits = c("cost_index", "profit_index", "revenue_index"),
             labels = c("Cost Index", "Profit Index", "Revenue Index")
           ) +
-          ggplot2::theme(
-            legend.position = "bottom",
-            legend.title = ggplot2::element_blank()
-          )
-        ggpubr::ggarrange(gb, gom, nrow = 2)
-      }
-    },
-    indicator = "comdat-profit",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 8.25, 2.75)
-  )
+          ggplot2::ylab(NULL)
 
-  # 1. Commercial Revenue Plot
-  save_plot(
-    plot_expression = {
-      comm_revenue_plot <- ecodata::plot_comdat(
+        profit_plot <- ggpubr::ggarrange(gb, gom, nrow = 2) |>
+          ggpubr::annotate_figure(
+            left = ggpubr::text_grob("Index", rot = 90)
+          )
+      }
+      # Comm-revenue
+      comm_revenue_base <- ecodata::plot_comdat(
         report = region,
         varName = "revenue",
         n = 10
       )
       if (region == "MidAtlantic") {
-        comm_revenue_plot +
+        revenue_plot <- comm_revenue_base +
           ggplot2::scale_x_continuous(
             breaks = seq(1980, 2020, by = 5),
             expand = c(0.01, 0.01)
-          ) +
-          ggplot2::theme(
-            legend.position = "bottom",
-            legend.title = ggplot2::element_blank()
           )
       } else {
-        comm_revenue_plot +
+        revenue_plot <- comm_revenue_base +
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
+
+      ggpubr::ggarrange(
+        profit_plot,
+        revenue_plot,
+        ncol = 1,
+        heights = if (region == "NewEngland") c(1.2, 1) else c(1, 1)
+      )
     },
-    indicator = "comm-revenue",
+    indicator = "comdat-profit-revenue",
     report = region,
     save_dir = out_dir,
+    output_summary = FALSE,
     width = 6.5,
-    height = ifelse(region == "NewEngland", 5.25, 2.75)
+    height = ifelse(region == "NewEngland", 9.5, 8.0)
   )
 
   # bennet
@@ -337,11 +407,7 @@ create_plots_mab_and_ne <- function(region) {
         ecodata::plot_bennet(
           report = region,
           varName = "total"
-        ) +
-          ggplot2::theme(text = ggplot2::element_text(size = 14)) +
-          ggplot2::theme(
-            legend.position = "bottom"
-          )
+        )
       } else {
         gb <- ecodata::plot_bennet(
           report = region,
@@ -352,21 +418,13 @@ create_plots_mab_and_ne <- function(region) {
           ggplot2::theme(
             legend.position = "none",
             legend.title = ggplot2::element_blank()
-          ) +
-          ggplot2::ylab("Million USD (2023)") +
-          ggplot2::theme(text = ggplot2::element_text(size = 12))
+          )
         gom <- ecodata::plot_bennet(
           report = region,
           varName = "total",
           EPU = "GOM"
         ) +
-          ggplot2::ggtitle("GOM revenue components") +
-          ggplot2::theme(
-            legend.position = "bottom",
-            legend.title = ggplot2::element_blank()
-          ) +
-          ggplot2::ylab("Million USD (2023)") +
-          ggplot2::theme(text = ggplot2::element_text(size = 12))
+          ggplot2::ggtitle("GOM revenue components")
 
         ggpubr::ggarrange(gb, gom, nrow = 2)
       }
@@ -385,8 +443,7 @@ create_plots_mab_and_ne <- function(region) {
       if (region == "MidAtlantic") {
         ecodata::plot_bennet(report = region) +
           ggplot2::theme(
-            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
-            legend.position = "bottom"
+            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
           ) +
           ggplot2::facet_wrap(~Var, nrow = 2)
       } else {
@@ -395,7 +452,6 @@ create_plots_mab_and_ne <- function(region) {
           varName = "guild",
           EPU = "GB"
         ) +
-          ggplot2::ylab("Million USD (2023)") +
           ggplot2::theme(
             axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
           )
@@ -404,10 +460,8 @@ create_plots_mab_and_ne <- function(region) {
           varName = "guild",
           EPU = "GOM"
         ) +
-          ggplot2::ylab("Million USD (2023)") +
           ggplot2::theme(
-            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1),
-            legend.position = "bottom"
+            axis.text.x = ggplot2::element_text(angle = 45, hjust = 1)
           )
         ggpubr::ggarrange(
           gb,
@@ -434,10 +488,6 @@ create_plots_mab_and_ne <- function(region) {
         plottype = "regionrev",
         n = 30
       ) +
-        ggplot2::theme(
-          legend.position = "bottom",
-          legend.title = ggplot2::element_blank()
-        ) +
         ggplot2::ylab("Total Vulnerability \n (Regional Revenue)")
     },
     indicator = "climatevul-rev",
@@ -566,47 +616,142 @@ create_plots_mab_and_ne <- function(region) {
   )
 
   # total primary production
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_annual_chl_pp(
+  #         report = region,
+  #         varName = "pp",
+  #         plottype = "total",
+  #         EPU = "MAB",
+  #         n = 30
+  #       ) +
+  #         # ggplot2::coord_cartesian(ylim = c(2e+07, 4e+07)) +
+  #         ggplot2::ggtitle("MAB Primary Production") +
+  #         ggplot2::ylab("Carbon (million mt)")
+  #     } else {
+  #       a <- ecodata::plot_annual_chl_pp(
+  #         report = region,
+  #         varName = "pp",
+  #         plottype = "total",
+  #         EPU = "GB",
+  #         n = 30
+  #       ) +
+  #         ggplot2::ggtitle('Georges Bank total Primary Production') +
+  #         ggplot2::ylab("Carbon (million mt)")
+  #       b <- ecodata::plot_annual_chl_pp(
+  #         report = region,
+  #         varName = "pp",
+  #         plottype = "total",
+  #         EPU = "GOM",
+  #         n = 30
+  #       ) +
+  #         ggplot2::ggtitle('Gulf of Maine total Primary Production') +
+  #         ggplot2::ylab("Carbon (million mt)")
+  #
+  #       ggpubr::ggarrange(a, b, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "totpp",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 5.25, 2.75)
+  # )
+
+  # total primary production and monthly chlorophyll
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_annual_chl_pp(
+        totpp_plot <- ecodata::plot_annual_chl_pp(
           report = region,
           varName = "pp",
           plottype = "total",
           EPU = "MAB",
-          n = 30
+          n = 27
         ) +
-          # ggplot2::coord_cartesian(ylim = c(2e+07, 4e+07)) +
-          ggplot2::ggtitle("MAB Primary Production") +
-          ggplot2::ylab("Carbon (million mt)")
+          ggplot2::coord_cartesian(
+            ylim = c(2e+07, 4e+07),
+            xlim = c(1998, 2025)
+          ) +
+          ggplot2::ggtitle("MAB Primary Production")
+
+        chl_month_plot <- ecodata::plot_chl_pp(
+          report = region,
+          plottype = "monthly",
+          EPU = "MAB",
+          n = 30
+        )
       } else {
-        a <- ecodata::plot_annual_chl_pp(
+        pp_gb <- ecodata::plot_annual_chl_pp(
           report = region,
           varName = "pp",
           plottype = "total",
           EPU = "GB",
-          n = 30
+          n = 27
         ) +
-          ggplot2::ggtitle('Georges Bank total Primary Production') +
-          ggplot2::ylab("Carbon (million mt)")
-        b <- ecodata::plot_annual_chl_pp(
+          ggplot2::ggtitle("Georges Bank total Primary Production") +
+          ggplot2::ylab(NULL)
+
+        pp_gom <- ecodata::plot_annual_chl_pp(
           report = region,
           varName = "pp",
           plottype = "total",
           EPU = "GOM",
+          n = 27
+        ) +
+          ggplot2::ggtitle("Gulf of Maine total Primary Production") +
+          ggplot2::ylab(NULL)
+
+        totpp_plot <- ggpubr::ggarrange(pp_gb, pp_gom, nrow = 2) |>
+          ggpubr::annotate_figure(
+            left = ggpubr::text_grob("Carbon (mt)", rot = 90)
+          )
+
+        chl_gb <- ecodata::plot_chl_pp(
+          report = region,
+          plottype = "monthly",
+          EPU = "GB",
           n = 30
         ) +
-          ggplot2::ggtitle('Gulf of Maine total Primary Production') +
-          ggplot2::ylab("Carbon (million mt)")
+          ggplot2::ylab(NULL)
 
-        ggpubr::ggarrange(a, b, nrow = 2)
+        chl_gom <- ecodata::plot_chl_pp(
+          report = region,
+          plottype = "monthly",
+          EPU = "GOM",
+          n = 30
+        ) +
+          ggplot2::ylab(NULL)
+
+        chl_month_plot <- ggpubr::ggarrange(
+          chl_gb,
+          chl_gom,
+          ncol = 1,
+          common.legend = TRUE,
+          legend = "bottom"
+        ) |>
+          ggpubr::annotate_figure(
+            left = ggpubr::text_grob(
+              expression("CHL (mg m"^-3 * ")"),
+              rot = 90
+            )
+          )
       }
+
+      ggpubr::ggarrange(
+        totpp_plot,
+        chl_month_plot,
+        ncol = 1,
+        heights = if (region == "NewEngland") c(1, 1.35) else c(1, 1.5)
+      )
     },
-    indicator = "totpp",
+    indicator = "totpp-chl-month",
     report = region,
     save_dir = out_dir,
+    output_summary = FALSE,
     width = 6.5,
-    height = ifelse(region == "NewEngland", 5.25, 2.75)
+    height = ifelse(region == "NewEngland", 9.75, 7.0)
   )
 
   # 4. Zooplankton Diversity Plot
@@ -615,8 +760,6 @@ create_plots_mab_and_ne <- function(region) {
       zoo_diversity_plot <- ecodata::plot_zoo_diversity(report = region, n = 10)
       if (region == "MidAtlantic") {
         zoo_diversity_plot +
-          ggplot2::ggtitle("Zooplankton Diversity") +
-          ggplot2::theme(plot.title = ggplot2::element_text(vjust = -5)) +
           ggplot2::ylab("Shannon Index")
       } else {
         zoo_diversity_plot +
@@ -661,10 +804,6 @@ create_plots_mab_and_ne <- function(region) {
             expand = c(0.01, 0.01)
           ) +
           ggplot2::ylab("Number of species / 1000 Individuals") +
-          ggplot2::theme(
-            axis.title.y = ggplot2::element_text(size = 8),
-            legend.position = 'bottom'
-          ) +
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
     },
@@ -679,8 +818,7 @@ create_plots_mab_and_ne <- function(region) {
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_zoo_community(report = region, n = 10) +
-          ggplot2::theme(legend.position = 'bottom')
+        ecodata::plot_zoo_community(report = region, n = 10)
       } else {
         ecodata::plot_zoo_community(
           report = region,
@@ -695,86 +833,107 @@ create_plots_mab_and_ne <- function(region) {
     width = 6.5,
     height = ifelse(region == "NewEngland", 5.25, 2.75)
   )
+  # #finfish traits - trophic level
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_finfish_traits(
+  #         report = region,
+  #         varName = "trophic_level",
+  #         n = 10
+  #       ) +
+  #         ggplot2::facet_grid() +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Trophic Level')
+  #     } else {
+  #       ecodata::plot_finfish_traits(
+  #         report = region,
+  #         varName = "trophic_level",
+  #         n = 10
+  #       ) +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Trophic Level') +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "traits-tl",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 4.75, 2.75)
+  # )
+  #
+  # #finfish traits - growth rate
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_finfish_traits(report = region, varName = "k", n = 10) +
+  #         ggplot2::facet_grid() +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Growth coefficient (k)')
+  #     } else {
+  #       ecodata::plot_finfish_traits(report = region, varName = "k", n = 10) +
+  #         ggplot2::theme(legend.position = 'bottom') +
+  #         ggplot2::ylab('Growth coefficient (k)') +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "traits-k",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 4.75, 2.75)
+  # )
 
-  # finfish traits
+  # finfish traits (growth coefficient and trophic level)
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_finfish_traits(
+        traits_k_plot <- ecodata::plot_finfish_traits(
           report = region,
-          varName = "length_maturity",
+          varName = "k",
           n = 10
         ) +
-          ggplot2::facet_grid() +
-          ggplot2::theme(legend.position = 'bottom')
-      } else {
-        ecodata::plot_finfish_traits(
-          report = region,
-          varName = 'fecundity',
-          n = 10
-        ) +
-          ggplot2::ylab('Fecundity (number of \noffspring per mature female)') +
-          ggplot2::theme(legend.position = 'bottom') +
-          ggplot2::facet_wrap(~EPU, nrow = 2)
-      }
-    },
-    indicator = "traits",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 5.25, 2.75)
-  )
+          ggplot2::ylab("Growth coefficient (k)")
 
-  #finfish traits - trophic level
-  save_plot(
-    plot_expression = {
-      if (region == "MidAtlantic") {
-        ecodata::plot_finfish_traits(
+        traits_tl_plot <- ecodata::plot_finfish_traits(
           report = region,
           varName = "trophic_level",
           n = 10
         ) +
-          ggplot2::facet_grid() +
-          ggplot2::theme(legend.position = 'bottom') +
-          ggplot2::ylab('Trophic Level')
+          ggplot2::ylab("Trophic Level")
       } else {
-        ecodata::plot_finfish_traits(
+        traits_k_plot <- ecodata::plot_finfish_traits(
+          report = region,
+          varName = "k",
+          n = 10
+        ) +
+          ggplot2::ylab("Growth coefficient (k)") +
+          ggplot2::facet_wrap(~EPU, nrow = 2)
+
+        traits_tl_plot <- ecodata::plot_finfish_traits(
           report = region,
           varName = "trophic_level",
           n = 10
         ) +
-          ggplot2::theme(legend.position = 'bottom') +
-          ggplot2::ylab('Trophic Level') +
+          ggplot2::ylab("Trophic Level") +
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
-    },
-    indicator = "traits-tl",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 4.75, 2.75)
-  )
 
-  #finfish traits - growth rate
-  save_plot(
-    plot_expression = {
-      if (region == "MidAtlantic") {
-        ecodata::plot_finfish_traits(report = region, varName = "k", n = 10) +
-          ggplot2::facet_grid() +
-          ggplot2::theme(legend.position = 'bottom') +
-          ggplot2::ylab('Growth coefficient (k)')
-      } else {
-        ecodata::plot_finfish_traits(report = region, varName = "k", n = 10) +
-          ggplot2::theme(legend.position = 'bottom') +
-          ggplot2::ylab('Growth coefficient (k)') +
-          ggplot2::facet_wrap(~EPU, nrow = 2)
-      }
+      ggpubr::ggarrange(
+        traits_k_plot,
+        traits_tl_plot,
+        ncol = 1,
+        common.legend = TRUE,
+        legend = "bottom"
+      )
     },
-    indicator = "traits-k",
+    indicator = "traits-all",
     report = region,
     save_dir = out_dir,
+    output_summary = FALSE,
     width = 6.5,
-    height = ifelse(region == "NewEngland", 4.75, 2.75)
+    height = ifelse(region == "NewEngland", 9.0, 8.0)
   )
 
   ## Community social and climate vulnerability ----
@@ -821,8 +980,7 @@ create_plots_mab_and_ne <- function(region) {
       ecodata::plot_community_risks(
         report = region,
         n = 30
-      ) +
-        ggplot2::theme(legend.position = 'bottom')
+      )
     },
     indicator = "commvulex",
     report = region,
@@ -833,57 +991,57 @@ create_plots_mab_and_ne <- function(region) {
 
   ### Risks to managing seasonally ----
 
-  # transition dates
-  save_plot(
-    plot_expression = {
-      ecodata::plot_trans_dates(report = region, varName = "length", n = 10)
-    },
-    indicator = "transition",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 4.25, 2.75)
-  )
+  # # transition dates
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_trans_dates(report = region, varName = "length", n = 10)
+  #   },
+  #   indicator = "transition",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 4.25, 2.75)
+  # )
 
-  # Monthly Chlorophyll Plot
-  save_plot(
-    plot_expression = {
-      if (region == "MidAtlantic") {
-        ecodata::plot_chl_pp(
-          report = region,
-          plottype = "monthly",
-          EPU = "MAB",
-          n = 30
-        )
-      } else {
-        gb <- ecodata::plot_chl_pp(
-          report = region,
-          plottype = "monthly",
-          EPU = "GB",
-          n = 30
-        )
-        gom <- ecodata::plot_chl_pp(
-          report = region,
-          plottype = "monthly",
-          EPU = "GOM",
-          n = 30
-        )
-        ggpubr::ggarrange(
-          gb,
-          gom,
-          ncol = 1,
-          common.legend = TRUE,
-          legend = "bottom"
-        )
-      }
-    },
-    indicator = "chl-month",
-    report = region,
-    save_dir = out_dir,
-    output_summary = "line",
-    width = 6.5,
-    height = ifelse(region == "NewEngland", 7.25, 3.75)
-  )
+  # # Monthly Chlorophyll Plot
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_chl_pp(
+  #         report = region,
+  #         plottype = "monthly",
+  #         EPU = "MAB",
+  #         n = 30
+  #       )
+  #     } else {
+  #       gb <- ecodata::plot_chl_pp(
+  #         report = region,
+  #         plottype = "monthly",
+  #         EPU = "GB",
+  #         n = 30
+  #       )
+  #       gom <- ecodata::plot_chl_pp(
+  #         report = region,
+  #         plottype = "monthly",
+  #         EPU = "GOM",
+  #         n = 30
+  #       )
+  #       ggpubr::ggarrange(
+  #         gb,
+  #         gom,
+  #         ncol = 1,
+  #         common.legend = TRUE,
+  #         legend = "bottom"
+  #       )
+  #     }
+  #   },
+  #   indicator = "chl-month",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   output_summary = "line",
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 7.25, 3.75)
+  #)
 
   ### Risks to setting catch limits ----
   # productivity anomaly
@@ -983,7 +1141,7 @@ create_plots_mab_and_ne <- function(region) {
         ecodata::plot_energy_density(report = region) +
           ggplot2::theme(legend.position = 'bottom')
       },
-      indicator = "energy_density",
+      indicator = "energy-density",
       report = region,
       save_dir = out_dir,
       width = 6.5,
@@ -1110,8 +1268,7 @@ create_plots_mab_and_ne <- function(region) {
   # Advection Index
   save_plot(
     plot_expression = {
-      ecodata::plot_advection(report = region, n = 10, varName = 6) +
-        ggplot2::theme(legend.position = 'bottom')
+      ecodata::plot_advection(report = region, n = 10, varName = 6)
     },
     indicator = "advection-index",
     report = region,
@@ -1120,11 +1277,11 @@ create_plots_mab_and_ne <- function(region) {
     height = 3.25
   )
 
-  # Seasonal OISST Anomaly -
+  # Combined SST and Transition Dates (seasonal OISST anomaly, long-term SST, transition dates)
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_seasonal_oisst_anom(
+        oisst_plot <- ecodata::plot_seasonal_oisst_anom(
           report = region,
           n = 10
         )
@@ -1139,64 +1296,165 @@ create_plots_mab_and_ne <- function(region) {
           EPU = "GOM",
           n = 10
         )
-        ggpubr::ggarrange(gb, gom, nrow = 2)
+        oisst_plot <- ggpubr::ggarrange(gb, gom, nrow = 2)
       }
+
+      long_term_sst_plot <- ecodata::plot_long_term_sst(n = 10)
+
+      transition_plot <- ecodata::plot_trans_dates(
+        report = region,
+        varName = "length",
+        n = 10
+      )
+
+      ggpubr::ggarrange(
+        oisst_plot,
+        long_term_sst_plot,
+        transition_plot,
+        ncol = 1,
+        heights = if (region == "NewEngland") {
+          c(1.75, 1, 1.50)
+        } else {
+          c(1.75, 1, 1)
+        }
+      )
     },
-    indicator = "seasonal-oisst-anom",
+    indicator = "sst-transition",
     report = region,
     save_dir = out_dir,
+    output_summary = FALSE,
     width = 6.5,
-    height = 4.75
+    height = ifelse(region == "NewEngland", 11.75, 10.25)
   )
 
-  # Seasonal Bottom Temp Anomaly
+  #
+  # # Seasonal OISST Anomaly -
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_seasonal_oisst_anom(
+  #         report = region,
+  #         n = 10
+  #       )
+  #     } else {
+  #       gb <- ecodata::plot_seasonal_oisst_anom(
+  #         report = region,
+  #         EPU = "GB",
+  #         n = 10
+  #       )
+  #       gom <- ecodata::plot_seasonal_oisst_anom(
+  #         report = region,
+  #         EPU = "GOM",
+  #         n = 10
+  #       )
+  #       ggpubr::ggarrange(gb, gom, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "seasonal-oisst-anom",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = 4.75
+  # )
+  #
+  # # longterm sst
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_long_term_sst(n = 10)
+  #   },
+  #   indicator = "long-term-sst",
+  #   save_dir = out_dir,
+  #   report = region,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
+
+  # # Seasonal Bottom Temp Anomaly
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_bottom_temp_model_anom(
+  #         report = region,
+  #         n = 10,
+  #         varName = "seasonal",
+  #         EPU = "MAB",
+  #         plottype = "GLORYS"
+  #       ) +
+  #         ggplot2::theme(legend.position = 'bottom')
+  #     } else {
+  #       gb <- ecodata::plot_bottom_temp_model_anom(
+  #         report = region,
+  #         n = 10,
+  #         varName = "seasonal",
+  #         EPU = "GB",
+  #         plottype = "GLORYS"
+  #       )
+  #       gom <- ecodata::plot_bottom_temp_model_anom(
+  #         report = region,
+  #         n = 10,
+  #         varName = "seasonal",
+  #         EPU = "GOM",
+  #         plottype = "GLORYS"
+  #       )
+  #       ggpubr::ggarrange(
+  #         gb,
+  #         gom,
+  #         nrow = 2,
+  #         common.legend = TRUE,
+  #         legend = "bottom"
+  #       )
+  #     }
+  #   },
+  #   indicator = "bottom-temp-anom",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = 4.75
+  # )
+  #
+  # # In situ bottom temperature
+  # save_plot(
+  #   plot_expression = {
+  #     if (region == "MidAtlantic") {
+  #       ecodata::plot_bottom_temp_insitu(report = region, n = 10)
+  #     } else {
+  #       ecodata::plot_bottom_temp_insitu(
+  #         report = region,
+  #         n = 10
+  #       ) +
+  #         ggplot2::facet_wrap(~EPU, nrow = 2)
+  #     }
+  #   },
+  #   indicator = "bottom-temp-insitu",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = ifelse(region == "NewEngland", 5.25, 2.75)
+  # )
+
+  # Seasonal Bottom Temp Anomaly & In situ bottom temperature
   save_plot(
     plot_expression = {
       if (region == "MidAtlantic") {
-        ecodata::plot_bottom_temp_model_anom(
+        bottom_temp_anom_plot <- ecodata::plot_bottom_temp_model_anom(
           report = region,
           n = 10,
           varName = "seasonal",
           EPU = "MAB",
           plottype = "GLORYS"
-        ) +
-          ggplot2::theme(legend.position = 'bottom')
-      } else {
-        gb <- ecodata::plot_bottom_temp_model_anom(
-          report = region,
-          n = 10,
-          varName = "seasonal",
-          EPU = "GB",
-          plottype = "GLORYS"
         )
-        gom <- ecodata::plot_bottom_temp_model_anom(
-          report = region,
-          n = 10,
-          varName = "seasonal",
-          EPU = "GOM",
-          plottype = "GLORYS"
-        )
-        ggpubr::ggarrange(
-          gb,
-          gom,
-          nrow = 2,
-          common.legend = TRUE,
-          legend = "bottom"
-        )
-      }
-    },
-    indicator = "bottom-temp-anom",
-    report = region,
-    save_dir = out_dir,
-    width = 6.5,
-    height = 4.75
-  )
 
-  # In situ bottom temperature
-  save_plot(
-    plot_expression = {
-      if (region == "MidAtlantic") {
-        ecodata::plot_bottom_temp_insitu(report = region, n = 10)
+        bottom_temp_insitu_plot <- ecodata::plot_bottom_temp_insitu(
+          report = region,
+          n = 10
+        )
+
+        ggpubr::ggarrange(
+          bottom_temp_anom_plot,
+          bottom_temp_insitu_plot,
+          ncol = 1,
+          heights = c(1.5, 1)
+        )
       } else {
         ecodata::plot_bottom_temp_insitu(
           report = region,
@@ -1205,11 +1463,16 @@ create_plots_mab_and_ne <- function(region) {
           ggplot2::facet_wrap(~EPU, nrow = 2)
       }
     },
-    indicator = "bottom-temp-insitu",
+    indicator = ifelse(
+      region == "MidAtlantic",
+      "bottom-temp-anom-insitu",
+      "bottom-temp-insitu"
+    ),
     report = region,
     save_dir = out_dir,
+    output_summary = FALSE,
     width = 6.5,
-    height = ifelse(region == "NewEngland", 5.25, 2.75)
+    height = ifelse(region == "NewEngland", 5.25, 7.25)
   )
 
   # Other ocean uses: offshore wind ----
@@ -1227,7 +1490,6 @@ create_plots_mab_and_ne <- function(region) {
         n = 30
       ) +
         # ecodata::geom_gls() +
-        ggplot2::theme(legend.position = "bottom") +
         if (region == "MidAtlantic") {
           ggplot2::ggtitle("Mid Atlantic: Fishery Revenue in Active Projects")
         } else {
@@ -1253,4 +1515,21 @@ create_plots_mab_and_ne <- function(region) {
     output_summary = FALSE,
     height = 7.25
   )
+
+  ### New for 2027 indicators
+
+  # Menhaden Biomass
+  ## mid only
+  # if (region == "MidAtlantic") {
+  # save_plot(
+  #   plot_expression = {
+  #     ecodata::plot_menhaden_biomass(report = region, n = 10)
+  #   },
+  #   indicator = "menhaden-biomass",
+  #   report = region,
+  #   save_dir = out_dir,
+  #   width = 6.5,
+  #   height = 2.75
+  # )
+  # }
 }

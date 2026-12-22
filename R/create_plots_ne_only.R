@@ -52,8 +52,7 @@ create_plots_ne <- function(region = "NewEngland") {
         varName = 'Calfin',
         plottype = 'cog',
         n = 10
-      ) +
-        ggplot2::theme(legend.position = 'bottom')
+      )
     },
     indicator = "calfin-cog",
     report = region,
@@ -65,9 +64,7 @@ create_plots_ne <- function(region = "NewEngland") {
   # mass inshore survey -- NE only
   save_plot(
     plot_expression = {
-      ecodata::plot_mass_inshore_survey(report = region, n = 10) +
-        ggplot2::geom_point() +
-        ggplot2::geom_line()
+      ecodata::plot_mass_inshore_survey(report = region, n = 10)
     },
     indicator = "mass-biomass",
     report = region,
@@ -80,8 +77,8 @@ create_plots_ne <- function(region = "NewEngland") {
   if (region == "NewEngland") {
     save_plot(
       plot_expression = {
-        ecodata::plot_seabird_ne(varName = "productivity", n = 10) +
-          ggplot2::coord_cartesian(xlim = c(1991, 2025))
+        ecodata::plot_seabird_ne(varName = "productivity", n = 10)
+        +ggplot2::coord_cartesian(xlim = c(1991, 2025))
       },
       indicator = "seabird-ne-productivity",
       report = region,
