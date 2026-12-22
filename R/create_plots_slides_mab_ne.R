@@ -1290,4 +1290,36 @@ create_plots_slides_mab_and_ne <- function(region) {
     width = 6.5,
     height = 4.75
   )
+
+  # Water mass - coverage
+  save_plot(
+    plot_expression = {
+      ecodata::plot_water_mass(
+        report = region,
+        n = 10,
+        varName = "coverage"
+      )
+    },
+    indicator = "water-mass",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = 4.75
+  )
+
+  # Water mass - anomaly
+  save_plot(
+    plot_expression = {
+      ecodata::plot_water_mass(
+        report = region,
+        n = 10,
+        varName = "coverage_anomaly"
+      )
+    },
+    indicator = "water-mass-anomaly",
+    report = region,
+    save_dir = out_dir,
+    width = 6.5,
+    height = 4.75
+  )
 }
