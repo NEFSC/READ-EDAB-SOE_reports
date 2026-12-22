@@ -9,7 +9,7 @@
 #'
 #' @param region Region for which to create slide plots ("MidAtlantic" or "NewEngland")
 create_plots_slides_mab_and_ne <- function(region) {
-  out_dir <- here::here("images", region)
+  out_dir <- here::here("images", region, 'slides')
   if (!dir.exists(out_dir)) {
     dir.create(out_dir)
   }

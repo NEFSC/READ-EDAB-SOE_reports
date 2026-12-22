@@ -112,13 +112,26 @@ return_plot <- function(
       return(file)
     }
 
-    # Regex fallback
-    new_file <- list.files(
-      path = here::here("images"),
-      pattern = paste0('^', basename(file)),
-      full.names = TRUE,
-      recursive = TRUE
-    )[1]
+    is_slide <- stringr::str_detect(file, "slides")
+
+    if (is_slide) {
+      new_file <- list.files(
+        path = here::here("images"),
+        pattern = paste0('^', basename(file)),
+        full.names = TRUE,
+        recursive = TRUE
+      ) |>
+        stringr::str_subset("slides")
+    } else {
+      # Regex fallback
+      new_file <- list.files(
+        path = here::here("images"),
+        pattern = paste0('^', basename(file)),
+        full.names = TRUE,
+        recursive = TRUE
+      ) |>
+        stringr::str_subset("slides", negate = TRUE)
+    }
 
     if (is.na(new_file)) {
       stop(paste0("Cannot find file specified: ", file))
