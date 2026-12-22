@@ -1322,4 +1322,18 @@ create_plots_slides_mab_and_ne <- function(region) {
     width = 6.5,
     height = 4.75
   )
+
+  # Cetacean Acoustic (mid only)
+  if (region == "MidAtlantic") {
+    save_plot(
+      plot_expression = {
+        ecodata::plot_cetacean_acoustic(report = region)
+      },
+      indicator = "cetacean-acoustic",
+      report = region,
+      save_dir = out_dir,
+      width = 6.5,
+      height = 8.25
+    )
+  }
 }
