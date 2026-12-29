@@ -33,6 +33,7 @@ create_plots_mab_and_ne <- function(region) {
       plt <- ecodata::plot_comdat(
         report = region,
         varName = "landings",
+        plottype = "total",
         n = 10
       )
       if (region == "MidAtlantic") {
@@ -54,7 +55,8 @@ create_plots_mab_and_ne <- function(region) {
     plot_expression = {
       ecodata::plot_comdat(
         report = region,
-        plottype = "guild",
+        varName = "landings_guild",
+        plottype = "total",
         n = 10
       ) +
         ggplot2::geom_point(size = 0.05) +
@@ -372,6 +374,7 @@ create_plots_mab_and_ne <- function(region) {
       comm_revenue_base <- ecodata::plot_comdat(
         report = region,
         varName = "revenue",
+        plottype = "total",
         n = 10
       )
       if (region == "MidAtlantic") {

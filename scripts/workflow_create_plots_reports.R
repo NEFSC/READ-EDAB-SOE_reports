@@ -22,6 +22,7 @@
 #' It is recommended to install the latest version of ecodata prior to running this script.
 #' @example devtools::install_github("NOAA-EDAB/ecodata", ref = "ab03f61")
 
+## temp -- this will be replaced with new stats fxns that Joe is working on
 source(
   "https://raw.githubusercontent.com/NOAA-EDAB/ecodata/refs/heads/feature/i201-export-stats/R/summary_functions.R"
 )
@@ -29,19 +30,19 @@ source(
 list.files(here::here("R"), full.names = TRUE) |>
   purrr::walk(source)
 
+## temp -- cetacean data fix
+library(ecodata)
+
 ## Run all MAB plots
-source(here::here('scripts', 'create_plots_mab_ne.R'))
 create_plots_mab_and_ne(region = "MidAtlantic")
 
 ## Run all NE plots
 create_plots_mab_and_ne(region = "NewEngland")
 
 ## Run NE only plots
-source(here::here('scripts', 'create_plots_ne_only.R'))
 create_plots_ne(region = "NewEngland")
 
 ## Run plots for Both Reports
-source(here::here('scripts', 'create_plots_both_reports.R'))
 create_plots_both(region = "BothReports")
 
 ## Optional -- clean up duplicate plots

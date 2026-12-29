@@ -22,7 +22,10 @@
 #' It is recommended to install the latest version of ecodata prior to running this script.
 #' @example devtools::install_github("NOAA-EDAB/ecodata", ref = "ab03f61")
 
+devtools::install_github("NOAA-EDAB/ecodata@dev")
 purrr::walk(.x = list.files(here::here("R"), full.names = TRUE), .f = source)
+# temp fix so plot_cetacean works
+library(ecodata)
 
 ## Run all MAB plots
 create_plots_slides_mab_and_ne(region = "MidAtlantic")

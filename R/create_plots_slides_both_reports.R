@@ -280,6 +280,8 @@ create_plots_slides_both <- function(region = "BothReports") {
         ggplot2::ggtitle("Northeast U.S. Small Copepod Distribution") +
         ggplot2::ylab("Center of Gravity, km")
     },
+    report = region,
+    save_dir = out_dir,
     indicator = "smallcopeall-cog",
     width = 6.5,
     height = 3.75
