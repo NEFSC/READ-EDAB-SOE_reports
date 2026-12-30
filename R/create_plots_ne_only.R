@@ -77,8 +77,8 @@ create_plots_ne <- function(region = "NewEngland") {
   if (region == "NewEngland") {
     save_plot(
       plot_expression = {
-        ecodata::plot_seabird_ne(varName = "productivity", n = 10)
-        +ggplot2::coord_cartesian(xlim = c(1991, 2025))
+        ecodata::plot_seabird_ne(varName = "productivity", n = 10) +
+          ggplot2::coord_cartesian(xlim = c(1991, 2025))
       },
       indicator = "seabird-ne-productivity",
       report = region,
