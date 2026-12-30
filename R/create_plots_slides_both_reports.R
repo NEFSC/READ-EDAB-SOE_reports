@@ -7,10 +7,10 @@
 #'
 #'
 
-# region <- "BothReports"
+#region <- "BothReports"
 
 create_plots_slides_both <- function(region = "BothReports") {
-  out_dir <- here::here("images", region)
+  out_dir <- here::here("images", region, "slides")
   if (!dir.exists(out_dir)) {
     dir.create(out_dir)
   }
@@ -280,6 +280,8 @@ create_plots_slides_both <- function(region = "BothReports") {
         ggplot2::ggtitle("Northeast U.S. Small Copepod Distribution") +
         ggplot2::ylab("Center of Gravity, km")
     },
+    report = region,
+    save_dir = out_dir,
     indicator = "smallcopeall-cog",
     width = 6.5,
     height = 3.75
@@ -378,5 +380,17 @@ create_plots_slides_both <- function(region = "BothReports") {
     output_summary = FALSE,
     width = 6.5,
     height = 3.75
+  )
+
+  # Fuel price
+  save_plot(
+    plot_expression = {
+      ecodata::plot_fuel_price()
+    },
+    indicator = "fuel-price",
+    save_dir = out_dir,
+    report = region,
+    width = 6.5,
+    height = 2.75
   )
 }
