@@ -38,3 +38,14 @@ create_plots_slides_ne(region = "NewEngland")
 
 ## Run plots for Both Reports
 create_plots_slides_both(region = "BothReports")
+
+
+## Optional -- clean up duplicate plots
+
+clean_dated_files(directory = "images/NewEngland/slides", dry_run = TRUE)
+clean_dated_files(directory = "images/MidAtlantic/slides", dry_run = TRUE)
+clean_dated_files(directory = "images/BothReports/slides", dry_run = TRUE)
+
+clean_dated_files(directory = "images/NewEngland/slides", dry_run = FALSE)
+clean_dated_files(directory = "images/MidAtlantic/slides", dry_run = FALSE)
+clean_dated_files(directory = "images/BothReports/slides", dry_run = FALSE)
