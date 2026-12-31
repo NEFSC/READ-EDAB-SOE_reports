@@ -1,0 +1,41 @@
+## New spatial risk indicators: cold spells
+
+:::: {.soe-50-50-slide}
+
+::: {.soe-50-column}
+
+Bottom cold spells
+
+```{r}
+# return_plot("mcs-bottom-gom", region = "NewEngland", mode = "slide")
+```
+
+```{r}
+# return_plot("mcs-bottom-gb", region = "NewEngland", mode = "slide")
+```
+
+```{r}
+# return_plot("mcs-bottom-mab", region = "MidAtlantic", mode = "slide")
+```
+
+:::
+
+::: {.soe-50-column}
+
+Surface cold spells
+
+```{r}
+# return_plot("mcs-surface-gom", region = "NewEngland", mode = "slide")
+```
+
+```{r}
+# return_plot("mcs-surface-gb", region = "NewEngland", mode = "slide")
+```
+
+```{r}
+# return_plot("mcs-surface-mab", region = "MidAtlantic", mode = "slide")
+```
+
+:::
+
+::::

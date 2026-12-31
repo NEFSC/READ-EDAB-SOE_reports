@@ -92,15 +92,40 @@ Brief presentations from Brandon Muffley, Michelle Bachman, ...
 - Extreme Events (updated methods and outputs)
 
 ## Fuel price
-## Quota price
+
+```{r}
+return_plot("fuel-price", region = "BothReports", mode = "slide")
+```
+
+## Quota price (TODO)
+
 ## Menhaden biomass
+
+```{r}
+return_plot("menhaden-biomass", region = "MidAtlantic", mode = "slide")
+```
+
 ## Zooplankton energy time series
-## Water masses
-## Thermal niches
-## Phytoplankton blooms
-## HMS
-## Communities at sea
+
+```{r}
+return_plot("zooplankton-energy", region = "NewEngland", mode = "slide")
+```
+
+{{< include child_slides/water_masses.qmd >}}
+
+{{< include child_slides/thermal_niches.qmd >}}
+
+## Phytoplankton blooms (TODO)
+
+## HMS (TODO)
+
+## Communities at sea (TODO)
+
 ## Extreme Events
+
+### TODO: updated heatwaves
+
+{{< include child_slides/cold_spells.qmd >}}
 
 # Lunch! 12-1:30
 
@@ -112,7 +137,7 @@ Brief presentations from Brandon Muffley, Michelle Bachman, ...
 
 ## New Seafood Production indicators
 
-HMS (multiple)
+### TODO: HMS (multiple)
 
 {{< include child_slides/commercial_profits_midatlantic.qmd >}}
 
@@ -120,7 +145,11 @@ HMS (multiple)
 
 ## New commercial revenue indicators
 
-Quota price, fuel price
+```{r}
+return_plot("fuel-price", region = "BothReports", mode = "slide")
+```
+
+### TODO: quota prices
 
 {{< include child_slides/rec_opp_midatlantic.qmd >}}
 
@@ -128,7 +157,7 @@ Quota price, fuel price
 
 ## New rec opportunities indicators
 
-HMS (multiple?)
+### TODO: HMS (multiple?)
 
 {{< include child_slides/social_midatlantic.qmd >}}
 
@@ -136,9 +165,15 @@ HMS (multiple?)
 
 ## New social indicators
 
-Communities at sea
+### TODO: Communities at sea
 
 {{< include child_slides/protected_species.qmd >}}
+
+## New plot: Cetacean acoustic detections
+
+```{r}
+return_plot("cetacean-acoustic", region = "MidAtlantic", mode = "slide")
+```
 
 # Synthesis of performance relative to management objectives: Stability
 
@@ -183,9 +218,15 @@ Review last year's summaries, then discuss what to update
 
 {{< include child_slides/risks_spatial_seasonal2.qmd >}}
 
-## New spatial risk indicators
+{{< include child_slides/cold_spells.qmd >}}
 
-Thermal niches, water masses, extreme events
+## Heatwaves
+
+### TODO: updated heatwaves
+
+{{< include child_slides/thermal_niches.qmd >}}
+
+{{< include child_slides/water_masses.qmd >}}
 
 # Risks to managing seasonally
 
@@ -195,7 +236,11 @@ Thermal niches, water masses, extreme events
 
 ## New seasonal risk indicators 
 
-Phytoplankton blooms, zooplankton energy
+```{r}
+return_plot("zooplankton-energy", region = "NewEngland", mode = "slide")
+```
+
+### TODO: Phytoplankton blooms
 
 # Break! 10:30-10:45
 
@@ -211,7 +256,11 @@ Phytoplankton blooms, zooplankton energy
 
 ## New productivity risk indicators
 
-Menhaden biomass, HMS
+```{r}
+return_plot("menhaden-biomass", region = "MidAtlantic", mode = "slide")
+```
+
+### TODO: HMS
 
 # Risks of other ocean uses
 
@@ -222,6 +271,10 @@ Menhaden biomass, HMS
 {{< include child_slides/risks_wind_newengland.qmd >}}
 
 {{< include child_slides/risks_wind.qmd >}}
+
+## New plot: Wind noise
+
+### TODO: plot_wea_sound
 
 # Lunch! 12:00-1:30
 

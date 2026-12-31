@@ -6,6 +6,7 @@
 
 *Fishery*  Indicators: Commercial fleet count, fleet diversity   
 
+**Commercial diversity metrics are no longer being updated**
 
 
 ```{r}

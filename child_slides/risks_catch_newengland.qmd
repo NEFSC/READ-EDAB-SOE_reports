@@ -131,7 +131,7 @@ Environmental: Habitat Quality and Circulation
 ```{r, eval = TRUE}
 #| fig-align: center
 #| out-height: "350px"
-return_plot("mab-oa", region = "BothReports",mode = 'slide')
+return_plot("mab-oa", region = "BothReports")
 ```
 
 
@@ -150,7 +150,7 @@ return_plot("advection-index", region = 'NewEngland', mode = 'slide')
 ::: {.soe-50-column}
 
 * Episodic habitat risk events for scallops and squid present but sparse in 2025
-* New Indicator: Advection off shelf (how much are larvae getting carried offshore?)
+* Advection off shelf (how much are larvae getting carried offshore?)
   * Mid and Deep water more likely to move onshore in spring over time
 
 :::

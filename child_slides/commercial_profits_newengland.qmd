@@ -50,7 +50,7 @@ return_plot("comdat-profit", region = "NewEngland", mode = "slide")
 <br>
 <br>
 
-New Indicator: Index of Revenue, Costs, and Profits from *federal trips only*
+Index of Revenue, Costs, and Profits from *federal trips only*
 
 GB: High costs since 2021, but recent decrease helps offset low revenue
 

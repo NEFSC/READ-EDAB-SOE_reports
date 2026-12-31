@@ -1,6 +1,6 @@
-## New Indicator: Copepod Energy Prey Fields
+## Copepod Energy Prey Fields
 
-- New indicator provided by Greg Ellis & Chris Orphanides: Maps of annual average copepod energy density 
+- Provided by Greg Ellis & Chris Orphanides: Maps of annual average copepod energy density 
 - How best to incorporate this information into the SOE?
 
 :::: {.soe-50-50-slide}
