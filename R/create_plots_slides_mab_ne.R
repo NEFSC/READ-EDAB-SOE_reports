@@ -62,9 +62,7 @@ create_plots_slides_mab_and_ne <- function(region) {
         varName = "landings_guild",
         plottype = "total",
         n = 10
-      ) +
-        ggplot2::geom_point(size = 0.05) +
-        ggplot2::geom_line(size = 0.05)
+      )
     },
     indicator = "comm-landings",
     report = region,
@@ -213,23 +211,7 @@ create_plots_slides_mab_and_ne <- function(region) {
   if (region == "MidAtlantic") {
     save_plot(
       plot_expression = {
-        custom_legend_grob <- gridtext::richtext_grob(
-          paste(
-            "<span style='color:black;'>NEFSC Bottom Trawl</span>",
-            "<span style='color:red;'>NEAMAP Bottom Trawl</span>",
-            sep = "<br>"
-          ),
-          halign = 0,
-          gp = grid::gpar(fontsize = 10)
-        )
-
-        ecodata::plot_aggregate_biomass(report = region, EPU = "MAB", n = 10) +
-          ggplot2::theme(legend.position = "bottom") +
-          ggplot2::guides(
-            custom_legend = ggplot2::guide_custom(
-              grob = custom_legend_grob
-            )
-          )
+        ecodata::plot_aggregate_biomass(report = region, EPU = "MAB", n = 10)
       },
       indicator = "nefsc-biomass-mab",
       report = region,
@@ -335,15 +317,7 @@ create_plots_slides_mab_and_ne <- function(region) {
         n = 10
       )
       if (region == "MidAtlantic") {
-        comm_revenue_plot +
-          ggplot2::scale_x_continuous(
-            breaks = seq(1980, 2020, by = 5),
-            expand = c(0.01, 0.01)
-          ) +
-          ggplot2::theme(
-            legend.position = "bottom",
-            legend.title = ggplot2::element_blank()
-          )
+        comm_revenue_plot
       } else {
         comm_revenue_plot +
           ggplot2::facet_wrap(~EPU, nrow = 2)
@@ -606,12 +580,7 @@ create_plots_slides_mab_and_ne <- function(region) {
           EPU = "MAB",
           n = 27
         ) +
-          ggplot2::coord_cartesian(
-            ylim = c(2e+07, 4e+07),
-            xlim = c(1998, 2025)
-          ) +
-          ggplot2::ggtitle("MAB Primary Production") +
-          ggplot2::ylab("Carbon (mt)")
+          ggplot2::ggtitle("MAB Primary Production")
       } else {
         a <- ecodata::plot_annual_chl_pp(
           report = region,
@@ -620,8 +589,7 @@ create_plots_slides_mab_and_ne <- function(region) {
           EPU = "GB",
           n = 27
         ) +
-          ggplot2::ggtitle('Georges Bank total Primary Production') +
-          ggplot2::ylab("Carbon (mt)")
+          ggplot2::ggtitle('Georges Bank total Primary Production')
         b <- ecodata::plot_annual_chl_pp(
           report = region,
           varName = "pp",
@@ -629,8 +597,7 @@ create_plots_slides_mab_and_ne <- function(region) {
           EPU = "GOM",
           n = 27
         ) +
-          ggplot2::ggtitle('Gulf of Maine total Primary Production') +
-          ggplot2::ylab("Carbon (mt)")
+          ggplot2::ggtitle('Gulf of Maine total Primary Production')
 
         ggpubr::ggarrange(a, b, nrow = 2)
       }

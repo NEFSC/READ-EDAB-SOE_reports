@@ -13,7 +13,7 @@ return_plot("wea-spp-rev", region = "MidAtlantic", mode = "slide")
 
 ```{r}
 # <!-- #| out-height: "350px" -->
-return_plot("wind-rev", region = "MidAtlantic", mode = "slide")
+# return_plot("wind-rev", region = "MidAtlantic", mode = "slide")
 ```
 
 :::

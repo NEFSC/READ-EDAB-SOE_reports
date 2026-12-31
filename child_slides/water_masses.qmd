@@ -1,0 +1,29 @@
+## Water masses
+
+:::: {.soe-50-50-slide}
+
+::: {.soe-50-column}
+
+```{r}
+return_plot("water-mass", region = "NewEngland", mode = "slide")
+```
+
+```{r}
+return_plot("water-mass-anomaly", region = "NewEngland", mode = "slide")
+```
+
+:::
+
+::: {.soe-50-column}
+
+```{r}
+return_plot("water-mass", region = "MidAtlantic", mode = "slide")
+```
+
+```{r}
+return_plot("water-mass-anomaly", region = "MidAtlantic", mode = "slide")
+```
+
+:::
+
+::::

@@ -34,7 +34,7 @@ return_plot("wea-port-rev", region = "NewEngland", mode = "slide")
 ::: {.soe-50-column}
 
 ```{r}
-return_plot("wind-rev", region = "NewEngland", mode = "slide")
+# return_plot("wind-rev", region = "NewEngland", mode = "slide")
 ```
 
 \

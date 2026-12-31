@@ -1,0 +1,29 @@
+## Thermal niches
+
+:::: {.soe-50-50-slide}
+
+::: {.soe-50-column}
+
+```{r}
+return_plot("thermal-suitability-raw", region = "NewEngland", mode = "slide")
+```
+
+```{r}
+return_plot("thermal-suitability-anomaly", region = "NewEngland", mode = "slide")
+```
+
+:::
+
+::: {.soe-50-column}
+
+```{r}
+return_plot("thermal-suitability-raw", region = "MidAtlantic", mode = "slide")
+```
+
+```{r}
+return_plot("thermal-suitability-anomaly", region = "MidAtlantic", mode = "slide")
+```
+
+:::
+
+::::
